@@ -1,0 +1,2222 @@
+<style>
+  #harness2 {
+    color-scheme: light;
+    --ink: #25263c;
+    --muted: #565869;
+    --violet: #5239ad;
+    --lav: #e9e3ff;
+    --sea: #08675d;
+    --mist: #ecf7f4;
+    --rule: #dadbe4;
+    --page: var(--bg);
+    --font: "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  #harness2 {
+    margin: 0;
+    font: 16px/1.72 var(--font);
+    color: var(--ink);
+    background: var(--page);
+  }
+  #harness2 {
+    [id] {
+      scroll-margin-top: 64px;
+    }
+    h1,
+    h2,
+    h3 {
+      color: inherit;
+    }
+    nav {
+      display: block;
+    }
+    nav a {
+      display: inline-block;
+      min-height: 0;
+    }
+    a {
+      color: var(--violet);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    :focus-visible {
+      outline: 3px solid #8d5007;
+      outline-offset: 4px;
+    }
+    .wrap {
+      width: 100%;
+    }
+    .skip {
+      position: fixed;
+      z-index: 8;
+      top: -80px;
+      left: 8px;
+      background: white;
+      padding: 9px;
+    }
+    .skip:focus {
+      top: 8px;
+    }
+    .mast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 17px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: -0.04em;
+    }
+    .brand svg {
+      width: 28px;
+      height: 28px;
+    }
+    .version,
+    .quiet,
+    figcaption,
+    .sources {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    @media (max-width: 480px) {
+      .version {
+        display: none;
+      }
+      .brand {
+        font-size: 1rem;
+        gap: 6px;
+      }
+      .brand svg {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(25px, 5vw, 75px);
+      align-items: center;
+      padding: 38px 0 42px;
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    figure,
+    dl,
+    dd {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+      letter-spacing: -0.045em;
+      line-height: 1.25;
+      font-weight: 740;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+      line-height: 1.25;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+    h3 {
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    .hero p {
+      max-width: 30em;
+      margin: 18px 0 20px;
+    }
+    .hero a {
+      font-weight: 650;
+    }
+    .demo {
+      border-radius: 26px 5px 26px 5px;
+      overflow: hidden;
+      background: var(--lav);
+      padding: 12px 18px 18px;
+    }
+    .demo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .switch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+    .switch button {
+      background: #fff9;
+      color: var(--ink);
+      border: 1px solid #a9a0c9;
+      padding: 5px 13px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+    }
+    .switch button[aria-pressed="true"] {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: white;
+    }
+    #negative-line {
+      stroke-dasharray: 4 5;
+    }
+    .demo.included #negative-line {
+      stroke: var(--sea);
+      stroke-dasharray: none;
+    }
+    .demo.included #negative-mark {
+      fill: var(--sea);
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #fffffff5;
+      border-block: 1px solid var(--rule);
+    }
+    nav .wrap {
+      display: flex;
+      gap: clamp(12px, 2.5vw, 40px);
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    nav a {
+      flex: none;
+      padding: 10px 0 8px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      font-weight: 650;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+    nav a[aria-current] {
+      color: var(--violet);
+      border-color: var(--violet);
+    }
+    section {
+      display: grid;
+      grid-template-columns: minmax(175px, 0.32fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 64px);
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    section > * {
+      min-width: 0;
+    }
+    .content {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+    }
+    .content > p {
+      max-width: 66ch;
+    }
+    p strong {
+      font-weight: 680;
+    }
+    figure svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    figcaption {
+      margin-top: 8px;
+    }
+    details {
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+    }
+    details[open] {
+      padding-bottom: 14px;
+    }
+    summary {
+      color: var(--violet);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    details p,
+    details .scroll,
+    details .terms {
+      margin-top: 9px;
+    }
+    .terms {
+      display: grid;
+      gap: 8px;
+    }
+    .terms div {
+      display: grid;
+      grid-template-columns: minmax(95px, 0.35fr) 1fr;
+      gap: 12px;
+    }
+    .terms dt {
+      font-weight: 650;
+    }
+    .sources {
+      display: flex;
+      gap: 6px 15px;
+      flex-wrap: wrap;
+    }
+    .sources a {
+      color: inherit;
+    }
+    .layers {
+      display: grid;
+      gap: 8px;
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 5.7em 1fr;
+      align-items: center;
+      gap: 12px;
+      border-radius: 5px;
+      padding: 13px 15px;
+      background: #f3f0ff;
+    }
+    .layer:nth-child(2) {
+      background: var(--mist);
+    }
+    .layer b {
+      font-size: 0.94rem;
+    }
+    .layer span {
+      font-size: 0.94rem;
+    }
+    .scroll {
+      overflow: auto;
+      min-width: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      padding: 8px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      background: #f2f2f7;
+      font-weight: 640;
+    }
+    .path {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      padding: 14px clamp(10px, 3vw, 32px);
+      background: #f6f5fa;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .path .full {
+      grid-column: 1/-1;
+    }
+    .path b {
+      display: block;
+    }
+    .path small {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    #model .layer {
+      grid-template-columns: 8em 1fr;
+    }
+    #case .lane {
+      display: grid;
+      align-content: space-between;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    #case .lane b:last-child {
+      font-size: 0.9rem;
+    }
+    #delivery .path {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      line-height: 1.55;
+      gap: 4px 12px;
+    }
+    #delivery .lane {
+      display: grid;
+      gap: 6px;
+      grid-template-rows: auto 1fr auto;
+      font-size: 0.91rem;
+    }
+    #delivery .decision {
+      background: var(--mist);
+      padding: 10px;
+      color: var(--sea);
+      border-radius: 5px;
+    }
+    #delivery .decision small {
+      color: inherit;
+    }
+    @media (max-width: 640px) {
+      #delivery .path {
+        gap: 4px 6px;
+        padding: 12px 7px;
+      }
+      #delivery .lane {
+        padding: 9px 5px;
+        font-size: 0.86rem;
+      }
+      #delivery small {
+        font-size: 0.81rem;
+      }
+    }
+    @media (max-width: 640px) {
+      #model .layer {
+        grid-template-columns: 1fr;
+      }
+      #case .path {
+        gap: 4px 7px;
+      }
+      #case .lane {
+        font-size: 0.9rem;
+      }
+    }
+    .path .lane {
+      padding: 8px 5px;
+      background: white;
+      border-block: 2px solid #c5b8e8;
+    }
+    .path .lane.changed {
+      border-color: #83beb4;
+    }
+    .fork {
+      width: 100%;
+      height: 25px !important;
+      overflow: visible;
+    }
+    .fork path {
+      fill: none;
+      stroke: #77768e;
+      stroke-width: 1.6;
+      vector-effect: non-scaling-stroke;
+    }
+    footer {
+      padding: 20px 0 34px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    @media (max-width: 840px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .hero {
+        gap: 18px;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 21px 0;
+        gap: 17px;
+      }
+      .hero p {
+        margin: 10px 0;
+      }
+      .mast {
+        padding: 10px 0;
+      }
+      .demo {
+        padding: 7px 10px 11px;
+      }
+      .layer {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .terms div {
+        display: block;
+      }
+      .terms dd {
+        margin-top: 2px;
+      }
+      nav .wrap {
+        gap: 18px;
+      }
+      section {
+        padding: 25px 0;
+      }
+      .scroll table {
+        min-width: 435px;
+      }
+    }
+    @media print {
+      nav,
+      .switch,
+      .skip,
+      .hero a {
+        display: none;
+      }
+      .wrap {
+        width: 100%;
+      }
+      section {
+        display: block;
+        break-inside: auto;
+      }
+      h2 {
+        margin-bottom: 8px;
+      }
+      .hero {
+        padding: 10px 0;
+      }
+      .scroll {
+        overflow: visible;
+      }
+      figure,
+      tr {
+        break-inside: avoid;
+      }
+      details::details-content {
+        content-visibility: visible;
+      }
+    }
+    .content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .content > * {
+      min-width: 0;
+    }
+    .handoff {
+      padding: 8px 12px;
+      background: var(--mist);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .handoff b {
+      color: var(--sea);
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    #overview {
+      row-gap: 20px;
+      align-items: start;
+    }
+    .overview-end {
+      grid-column: 2;
+    }
+
+    .mind {
+      grid-column: 1/-1;
+      --line: #856cc6;
+      --return: #268275;
+      --gap: 18px;
+      --rail: 36px;
+      --link: clamp(30px, 4.5vw, 64px);
+    }
+    .map {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1.7fr) var(--link) minmax(0, 1fr);
+      row-gap: var(--gap);
+      position: relative;
+      background: #f7f6fc;
+      border-radius: 12px;
+      padding: 19px 22px 21px 10px;
+      line-height: 1.5;
+    }
+    .map-head,
+    .map-node {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-size: 0.9rem;
+    }
+    .map-head {
+      color: var(--violet);
+      align-items: baseline;
+    }
+    .map-head b {
+      font-size: 1.13rem;
+    }
+    .map-head span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .map-node {
+      background: white;
+      position: relative;
+      border: 1px solid #dcd6ef;
+      border-radius: 7px;
+      padding: 10px 14px;
+    }
+    .map-node b {
+      font-size: 0.96rem;
+      flex: none;
+    }
+    .map-node:not(.share) b {
+      min-width: 8em;
+    }
+    .map-node > span:last-child,
+    .share div span {
+      color: #434459;
+    }
+    .map-node strong {
+      white-space: nowrap;
+      color: var(--violet);
+    }
+    .idx {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      background: var(--lav);
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      flex: none;
+      color: var(--violet);
+    }
+    .map-node:not(.share, .result)::after,
+    .up::before,
+    .reflect::after,
+    .reuse::after {
+      content: "";
+      position: absolute;
+      background: var(--line);
+      width: 10px;
+      height: var(--gap);
+      left: 21px;
+      top: 100%;
+      clip-path: polygon(
+        42% 0,
+        58% 0,
+        58% calc(100% - 6px),
+        100% calc(100% - 6px),
+        50% 100%,
+        0 calc(100% - 6px),
+        42% calc(100% - 6px)
+      );
+    }
+    .map .result {
+      background: var(--lav);
+      border-color: #c9bdef;
+    }
+    .result .idx {
+      color: white;
+      background: var(--violet);
+    }
+    .repeat,
+    .back {
+      position: relative;
+      grid-column: 1;
+      grid-row: 3/8;
+      margin: 31px 0 31px 10px;
+      border: 2px solid var(--line);
+      border-right: 0;
+      border-radius: 10px 0 0 10px;
+    }
+    .repeat::before,
+    .back::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -6px;
+      border-block: 5px solid transparent;
+      border-left: 7px solid var(--line);
+    }
+    .repeat span {
+      position: absolute;
+      writing-mode: vertical-rl;
+      left: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--violet);
+      background: #f7f6fc;
+      padding: 7px 0;
+    }
+    .map .share {
+      grid-column: 4;
+      color: var(--sea);
+      --line: var(--return);
+    }
+    .map-head.share {
+      grid-row: 1;
+    }
+    .map-node.share {
+      background: var(--mist);
+      border-color: #bdded7;
+      align-items: start;
+    }
+    .share .idx {
+      color: white;
+      background: var(--sea);
+    }
+    .share div span {
+      display: block;
+      margin-top: 3px;
+    }
+    .reflect {
+      grid-row: 8;
+    }
+    .save {
+      grid-row: 5;
+    }
+    .reuse {
+      grid-row: 3;
+    }
+    .up {
+      grid-column: 4;
+      position: relative;
+      --line: var(--return);
+      margin-block: calc(-1 * var(--gap));
+    }
+    .lower {
+      grid-row: 6/8;
+    }
+    .upper {
+      grid-row: 4;
+    }
+    .up::before {
+      left: calc(50% - 5px);
+      height: 100%;
+      top: 0;
+      transform: rotate(180deg);
+    }
+    .reflect::after,
+    .reuse::after {
+      left: calc(-1 * var(--link));
+      width: var(--link);
+      top: calc(50% - 5px);
+      height: 10px;
+      clip-path: polygon(
+        0 42%,
+        calc(100% - 7px) 42%,
+        calc(100% - 7px) 0,
+        100% 50%,
+        calc(100% - 7px) 100%,
+        calc(100% - 7px) 58%,
+        0 58%
+      );
+    }
+    .reuse::after {
+      transform: rotate(180deg);
+    }
+    .back {
+      display: none;
+    }
+    @media (max-width: 1050px) {
+      .map-node:not(.share) b {
+        min-width: 0;
+      }
+      .map-node:not(.share) {
+        display: grid;
+        grid-template-columns: 25px 1fr;
+        gap: 4px 10px;
+      }
+      .map-node:not(.share) > span:last-child {
+        grid-column: 2;
+      }
+      .map-head {
+        display: block;
+      }
+      .map-head span {
+        display: block;
+      }
+    }
+    @media (max-width: 840px) {
+      #overview {
+        row-gap: 13px;
+      }
+      .overview-end {
+        grid-column: 1;
+      }
+      .mind {
+        --rail: 22px;
+      }
+      .map {
+        grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
+        padding: 14px 6px 18px;
+      }
+      .map .share {
+        grid-column: 2;
+        grid-row: auto;
+      }
+      .map-head.share {
+        padding-top: 8px;
+      }
+      .map-node {
+        padding: 9px;
+        gap: 8px;
+        font-size: 0.86rem;
+      }
+      .map-node:not(.share) {
+        column-gap: 8px;
+      }
+      .map-node:not(.share, .result)::after {
+        left: 16px;
+      }
+      .repeat {
+        margin-left: 5px;
+      }
+      .up {
+        display: none;
+      }
+      .map .reflect::after,
+      .map .save::after,
+      .map .result::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        top: 100%;
+        left: 16px;
+        height: var(--gap);
+        background: var(--return);
+        clip-path: polygon(
+          42% 0,
+          58% 0,
+          58% calc(100% - 6px),
+          100% calc(100% - 6px),
+          50% 100%,
+          0 calc(100% - 6px),
+          42% calc(100% - 6px)
+        );
+      }
+      .reuse::after {
+        display: none;
+      }
+      .back {
+        display: block;
+        grid-column: 3;
+        grid-row: 3/13;
+        --line: var(--return);
+        margin: 27px 5px 32px 0;
+        transform: rotateY(180deg);
+      }
+    }
+    @media print {
+      .map {
+        print-color-adjust: exact;
+      }
+      .mind {
+        break-inside: avoid;
+      }
+    }
+    .map .gate {
+      border: 1px dashed var(--line);
+      background: #f2eeff;
+      line-height: 1.65;
+    }
+    .gate .idx {
+      width: 25px;
+      height: 25px;
+      background: var(--violet);
+      border-radius: 0;
+      clip-path: polygon(50% 5%, 95% 50%, 50% 95%, 5% 50%);
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .mode-path {
+      --accent: var(--violet);
+      --fill: var(--lav);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto 1fr auto;
+      align-items: center;
+      text-align: center;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      padding: 16px;
+      border-radius: 9px;
+      background: #f7f6fc;
+    }
+    .mode-path.serial {
+      --accent: var(--sea);
+      --fill: #d6eee9;
+      background: var(--mist);
+    }
+    .mode-path h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .mode-path h4 span {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 4px;
+    }
+    .mode-path p:first-of-type {
+      margin: 4px 0 13px;
+    }
+    .mode-path p:last-child {
+      margin-top: 12px;
+      text-align: left;
+    }
+    .mode-trials,
+    .mode-pair,
+    .mode-round {
+      display: grid;
+      align-self: stretch;
+      gap: 5px;
+    }
+    .mode-trials {
+      grid-template-columns: auto 1fr 1fr;
+      align-items: stretch;
+      font-size: 0.84rem;
+    }
+    .mode-trials b,
+    .mode-trials span,
+    .mode-pair div,
+    .mode-round {
+      background: white;
+      padding: 8px 2px;
+      border-radius: 4px;
+      display: grid;
+      align-content: center;
+    }
+    .mode-trials b {
+      color: var(--accent);
+      background: var(--fill);
+      padding-inline: 7px;
+    }
+    @media (max-width: 960px) {
+      .mode-trials {
+        font-size: 0.78rem;
+        gap: 3px;
+      }
+      .mode-trials b {
+        padding-inline: 4px;
+      }
+    }
+    .mode-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+    .mode-round {
+      padding: 8px;
+      grid-template-columns: 4.2em auto;
+      gap: 0;
+      align-items: center;
+    }
+    .mode-round span:first-child {
+      grid-row: span 2;
+      color: var(--accent);
+      font-weight: 650;
+      border-right: 1px solid var(--fill);
+      align-self: stretch;
+      display: grid;
+      align-items: center;
+    }
+    .mode-round span:nth-child(2) {
+      font-size: 0.82rem;
+    }
+    .mode-path strong {
+      display: block;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .mode-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      padding: 8px 0;
+    }
+    .mode-link::before {
+      content: "↓";
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    @media (max-width: 740px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-path {
+        padding: 13px;
+        font-size: 0.86rem;
+      }
+      .mode-round span:nth-child(2) {
+        font-size: 0.78rem;
+      }
+    }
+    @media print {
+      .mode-path {
+        print-color-adjust: exact;
+      }
+    }
+
+    .hero p + p {
+      margin-bottom: 0;
+    }
+    .hero p:first-of-type {
+      margin-bottom: 10px;
+    }
+    .cast {
+      display: grid;
+      gap: 0;
+    }
+    .cast > div {
+      display: grid;
+      grid-template-columns: clamp(160px, 17vw, 208px) 1fr;
+      gap: 15px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cast > div:first-child {
+      padding-top: 0;
+    }
+    .cast > div:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+    .cast dt {
+      font-weight: 700;
+    }
+    .cast dt span {
+      display: block;
+      color: var(--violet);
+      font-size: 0.85rem;
+      font-weight: 550;
+      line-height: 1.45;
+    }
+    .cast dd {
+      font-size: 0.96rem;
+      max-width: 48ch;
+    }
+    .content > p {
+      max-width: 68ch;
+    }
+    #case {
+      scroll-margin-top: 18px;
+    }
+    .path .lane {
+      padding: 12px 7px;
+    }
+    @media (max-width: 640px) {
+      .cast > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+      }
+      .cast dt span {
+        display: inline;
+        margin-left: 8px;
+      }
+      .hero h1 {
+        font-size: clamp(1.75rem, 8.1vw, 2.6rem);
+      }
+    }
+    #report-example .path {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #report-example .lane small {
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    #report-example .switch {
+      margin: 0 0 8px;
+      gap: 8px;
+    }
+    .report-output {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .report-output table {
+      text-align: center;
+      table-layout: fixed;
+    }
+    .report-output tbody td {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .report-output tbody td:last-child {
+      color: var(--violet);
+    }
+    .report-output p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    @media (max-width: 640px) {
+      #report-example .path {
+        padding: 10px 7px;
+        gap: 5px 6px;
+      }
+      #report-example .lane {
+        font-size: 0.86rem;
+        padding: 9px 4px;
+      }
+      #report-example .lane small {
+        font-size: 0.78rem;
+      }
+      .report-output {
+        padding: 8px 5px;
+      }
+      .report-output table {
+        font-size: 0.78rem;
+      }
+      .report-output :is(th, td) {
+        padding: 6px 1px;
+      }
+    }
+    @media print {
+      #report-example .switch {
+        display: none;
+      }
+    }
+    tbody td:nth-child(2),
+    tbody td:nth-child(3) {
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .scroll table {
+        min-width: 0;
+        font-size: 0.8rem;
+      }
+      th,
+      td {
+        padding: 7px 4px;
+      }
+      nav .wrap {
+        justify-content: space-between;
+        gap: 4px;
+      }
+      nav a {
+        font-size: clamp(0.74rem, 3.5vw, 0.87rem);
+      }
+    }
+    @media (max-width: 459px) {
+      nav .optional {
+        display: none;
+      }
+    }
+    .architecture {
+      padding: 14px;
+      background: #f7f6fc;
+      border-radius: 9px;
+      display: grid;
+      grid-template-columns: 1fr 32px 1.15fr 32px 1fr;
+      align-items: stretch;
+      line-height: 1.55;
+      font-size: 0.9rem;
+    }
+    .architecture div {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .architecture b,
+    .architecture small {
+      display: block;
+    }
+    .architecture small {
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+    }
+    .architecture .control {
+      background: var(--lav);
+    }
+    .architecture i {
+      font: 1.25rem system-ui;
+      display: grid;
+      place-items: center;
+      color: var(--violet);
+    }
+    .architecture .archive {
+      grid-column: 1/-1;
+      background: var(--mist);
+      color: var(--sea);
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+    .architecture .archive b {
+      display: inline;
+      margin-right: 0.6em;
+    }
+    @media (max-width: 740px) {
+      .architecture {
+        grid-template-columns: 1fr;
+      }
+      .architecture i {
+        height: 26px;
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+      .architecture div {
+        padding: 10px;
+      }
+      .architecture small {
+        display: inline;
+        margin-left: 6px;
+      }
+      .architecture b {
+        display: inline;
+      }
+      .architecture div:not(.archive) span {
+        display: block;
+        margin-top: 3px;
+      }
+    }
+    #implementation .sequence {
+      --wire: #b5afce;
+      --call: #5239ad;
+      --reply: #08675d;
+      --paper: #f8f7fc;
+      --rail: 28%;
+      --edit: 42.4%;
+      --compose: 56.8%;
+      --pick: 71.2%;
+      --reflect: 85.6%;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .sequence .timeline {
+      border: 1px solid #ddd9eb;
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 14px max(7%, 26px) 16px;
+    }
+    .sequence .tracks {
+      position: relative;
+      isolation: isolate;
+    }
+    .sequence .actor {
+      position: absolute;
+      inset: 0 auto 0 var(--x);
+      width: 1px;
+      background: var(--wire);
+      z-index: -1;
+    }
+    .sequence .actor b {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translateX(-50%);
+      background: var(--lav);
+      color: var(--call);
+      white-space: nowrap;
+      padding: 5px 7px;
+      border-radius: 5px;
+      font-size: 0.88rem;
+    }
+    .sequence .actor:first-child b,
+    .sequence .actor:nth-child(7) b {
+      background: #d9eeea;
+      color: var(--reply);
+    }
+    .sequence .messages {
+      list-style: none;
+      margin: 0;
+      padding: 40px 0 0;
+    }
+    .sequence .messages li {
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .sequence .messages li + li {
+      margin-top: 12px;
+    }
+    .sequence .messages li + li::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #e5e2f0;
+      z-index: -2;
+    }
+    .sequence .send,
+    .sequence .return {
+      display: block;
+      position: relative;
+      width: var(--to);
+      text-align: center;
+      padding: 4px 4px 5px;
+      text-wrap: balance;
+      line-height: 1.42;
+      box-sizing: border-box;
+    }
+    .sequence .send {
+      border-bottom: 1.6px solid var(--call);
+      color: var(--call);
+    }
+    .sequence .return {
+      border-bottom: 1.6px dashed var(--reply);
+      color: var(--reply);
+    }
+    .sequence .messages span {
+      background: var(--paper);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding-inline: 3px;
+    }
+    .sequence .send::after,
+    .sequence .return::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      border-block: 4.5px solid transparent;
+    }
+    .sequence .send::after {
+      right: -1px;
+      border-left: 8px solid var(--call);
+    }
+    .sequence .return::after {
+      left: 0;
+      border-right: 8px solid var(--reply);
+    }
+    .sequence .exec {
+      --to: var(--rail);
+    }
+    .sequence .edit {
+      --to: var(--edit);
+    }
+    .sequence .compose {
+      --to: var(--compose);
+    }
+    .sequence .pick {
+      --to: var(--pick);
+    }
+    .sequence .reflect {
+      --to: var(--reflect);
+    }
+    .sequence .store {
+      --to: 100%;
+    }
+    .sequence .legend {
+      display: flex;
+      gap: 6px 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .sequence .legend b {
+      color: var(--call);
+    }
+    .sequence .legend b:last-child {
+      color: var(--reply);
+    }
+    .sequence .messages .aside {
+      position: absolute;
+      left: calc(var(--to) + 11px);
+      width: calc(100% - var(--to) - 16px);
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+    .sequence .messages .aside span {
+      background: var(--paper);
+    }
+    .sequence .messages .store {
+      padding-bottom: 3px;
+    }
+    @media (max-width: 1000px) {
+      .sequence .actor b {
+        font-size: 0.81rem;
+        padding-inline: 5px;
+      }
+      #implementation .sequence {
+        font-size: 0.81rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .sequence .messages .aside {
+        display: none;
+      }
+      .sequence .actor b {
+        writing-mode: vertical-rl;
+        font-size: 0.78rem;
+        padding: 7px 3px;
+        letter-spacing: 0.1em;
+      }
+      .sequence .timeline {
+        padding: 12px 16px;
+      }
+      .sequence .messages {
+        padding-top: 74px;
+      }
+      .sequence .legend {
+        gap: 4px 10px;
+        margin-bottom: 10px;
+        font-size: 0.76rem;
+      }
+      .sequence .send,
+      .sequence .return {
+        padding-inline: 1px;
+      }
+      .sequence .messages span {
+        padding-inline: 1px;
+      }
+      #implementation .sequence {
+        font-size: 0.77rem;
+      }
+    }
+    @media print {
+      .sequence .timeline {
+        print-color-adjust: exact;
+      }
+      .sequence .messages li {
+        break-inside: avoid;
+      }
+    }
+    .session-pair .path {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 15px;
+    }
+    .session-pair .lane {
+      display: grid;
+      grid-template-rows: auto repeat(3, 1fr);
+      gap: 9px;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .session-pair h4 {
+      margin: 0;
+      color: var(--violet);
+      font-size: 1rem;
+    }
+    .session-pair .changed h4 {
+      color: var(--sea);
+    }
+    .session-pair .lane b {
+      display: inline;
+      margin-right: 0.45em;
+    }
+    .session-pair .lane p:last-child {
+      border-top: 1px dashed var(--rule);
+      padding-top: 8px;
+    }
+    @media (max-width: 700px) {
+      .session-pair .path {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      .session-pair .lane {
+        grid-template-rows: auto;
+        gap: 6px;
+      }
+    }
+    .architecture b {
+      margin-bottom: 5px;
+    }
+    .route dd {
+      max-width: unset;
+    }
+    .route dd b {
+      font-weight: 600;
+      color: var(--violet);
+    }
+    details .route {
+      margin-top: 14px;
+    }
+    .audit table {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .audit th,
+    .audit td {
+      padding: 12px 14px;
+    }
+    .audit th:first-child {
+      text-align: left;
+    }
+    .audit tbody th {
+      background: transparent;
+    }
+    .audit :is(td, th):last-child {
+      background: var(--mist);
+      color: var(--sea);
+      font-weight: 700;
+    }
+    footer.wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .audit table {
+        font-size: 0.84rem;
+      }
+      .audit th,
+      .audit td {
+        padding: 9px 4px;
+      }
+      .architecture b {
+        margin: 0;
+      }
+      .route dt span {
+        overflow-wrap: anywhere;
+      }
+    }
+    @media print {
+      footer a {
+        display: none;
+      }
+    }
+  }
+</style>
+<div id="harness2">
+  <a class="skip" href="#overview">跳到正文</a>
+  <header class="wrap">
+    <div class="mast">
+      <span class="brand"
+        ><svg aria-hidden="true" viewBox="0 0 32 32">
+          <path
+            d="M4 6h12a8 8 0 0 1 0 16H9m0 0 4-4m-4 4 4 4M28 26H17"
+            fill="none"
+            stroke="#5239ad"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >Harness² 的设计原理与运行机制</span
+      ><span class="version">项目导读</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>智能体的自我改进机制</h1>
+        <p>
+          店长想知道扣除退款后，当天实际收到了多少钱。两笔收款共 105.25 元，退款 20.10 元。AI 助手漏掉了退款，把 105.25
+          元当成了<strong>净收款</strong>。
+        </p>
+        <p>
+          <strong>Harness² 是一套帮助智能体改进工作方法的框架。</strong
+          >它让助手在交付前检查计算过程，试验不同的改法，再把有效的检查方法留给下一次对账。
+        </p>
+      </div>
+      <figure class="demo" id="demo">
+        <svg viewBox="0 0 460 220" role="img" aria-labelledby="sum-title sum-desc">
+          <title id="sum-title">净收款计算对比</title>
+          <desc id="sum-desc">原脚本仅统计收款，合计 105.25 元。扣除退款后，净收款为 85.15 元。</desc>
+          <g fill="none" stroke="#9e92c7" stroke-width="2">
+            <path d="M164 55 C232 55 207 111 273 111" />
+            <path d="M164 163 C232 163 207 111 273 111" />
+            <path id="negative-line" d="M164 109 H273" />
+          </g>
+          <path
+            d="M24 21 Q24 15 30 15 H162 V197 L152 192 L142 197 L132 192 L122 197 L112 192 L102 197 L92 192 L82 197 L72 192 L62 197 L52 192 L42 197 L32 192 L24 197Z"
+            fill="#fff"
+          />
+          <g fill="#25263c" font-family="inherit" font-size="20" text-anchor="end" font-weight="620">
+            <text x="145" y="62">+100.25</text>
+            <text x="145" y="116">−20.10</text>
+            <text x="145" y="170">+5.00</text>
+          </g>
+          <g fill="#565869" font-size="14">
+            <text x="33" y="60">收款</text>
+            <text x="33" y="114">退款</text>
+            <text x="33" y="168">收款</text>
+          </g>
+          <g stroke="#d8d6e5" stroke-dasharray="3 4">
+            <path d="M36 83 H150" />
+            <path d="M36 137 H150" />
+          </g>
+          <circle cx="163" cy="55" r="4" fill="#5239ad" />
+          <circle id="negative-mark" cx="163" cy="109" r="4" fill="#958aa8" />
+          <circle cx="163" cy="163" r="4" fill="#5239ad" />
+          <path d="M272 72 Q272 63 281 63 H432 V158 H281 Q272 158 272 149Z" fill="#5239ad" />
+          <text x="353" y="91" fill="white" font-size="16" text-anchor="middle">计算结果（元）</text>
+          <text id="sum" x="353" y="134" font-size="36" font-weight="700" text-anchor="middle" fill="white">
+            105.25
+          </text>
+          <text id="change-label" x="237" y="201" fill="#49415f" font-size="16">未扣除退款</text>
+        </svg>
+        <div class="switch" role="group" aria-label="切换统计口径">
+          <button type="button" data-signed="no" aria-pressed="true">仅统计收款</button
+          ><button type="button" data-signed="yes" aria-pressed="false">扣除退款后</button>
+        </div>
+        <span id="sum-live" role="status" class="sr"></span>
+      </figure>
+    </div>
+  </header>
+  <nav aria-label="章节">
+    <div class="wrap">
+      <a href="#overview"><span class="optional">整体</span>流程</a
+      ><a href="#model"><span class="optional">方案</span>试算</a
+      ><a href="#loop"><span class="optional">合成</span>选择</a
+      ><a href="#library">经验<span class="optional">复用</span></a
+      ><a href="#production">应用<span class="optional">边界</span></a
+      ><a href="#implementation">架构<span class="optional">实现</span></a
+      ><a href="#workflow">结果<span class="optional">核对</span></a>
+    </div>
+  </nav>
+  <div class="wrap chapters">
+    <section id="overview">
+      <h2>整体改进流程</h2>
+      <div class="content">
+        <p>
+          能自己读取流水、调用工具并生成账单的 AI
+          助手，就是这里的<strong>智能体（Agent）</strong>。它使用的操作说明、工具和脚本等统称为
+          <strong>Harness</strong>。本例中的脚本是一个负责计算总额的小程序。
+        </p>
+        <p>
+          这次漏算源于脚本只加正数，而门店把退款记为负数。只改今天的账单，明天仍可能漏算。Harness²
+          让助手<strong>修改脚本副本，用同一份流水检验修改效果</strong>。整个过程无需重新训练模型。
+        </p>
+        <p class="quiet">下图按分工给各个角色命名。第 1 至 6 步完成当天的对账，第 7 至 9 步说明经验如何传到下一天。</p>
+      </div>
+      <figure class="mind" aria-labelledby="flow-caption">
+        <div class="map">
+          <div class="map-head"><b>任务内改进</b><span>在交付前核对当天的账单</span></div>
+          <div class="map-node start">
+            <span class="idx">1</span><b>执行器生成初稿</b
+            ><span>按原脚本计算净收款，记录执行过程和初步结果 <strong>105.25 元</strong>。</span>
+          </div>
+          <div class="map-node propose">
+            <span class="idx">2</span><b>编辑器提出方案</b
+            ><span>提出两项改动。一项核对交易笔数，另一项按正负号计算。</span>
+          </div>
+          <div class="map-node probe">
+            <span class="idx">3</span><b>执行器分别试算</b
+            ><span>核对笔数发现 3 笔中只计入了 2 笔。按退款规则试算，净收款为 85.15 元。</span>
+          </div>
+          <div class="map-node compose">
+            <span class="idx">4</span><b>合成器整合改动</b
+            ><span>把两项改动写入同一份脚本，先按正负号求和，再核对笔数。</span>
+          </div>
+          <div class="map-node rerun">
+            <span class="idx">5</span><b>执行器重新计算</b><span>运行新脚本，结果减少 20.10 元，与退款金额一致。</span>
+          </div>
+          <div class="map-node gate">
+            <span class="idx" aria-hidden="true"></span><b>判断是否继续</b
+            ><span
+              ><strong>串行改进尚有剩余轮次</strong>，用新脚本和记录回到第 2 步。<br />预定的改进和复算全部完成后，进入第
+              6 步。</span
+            >
+          </div>
+          <div class="repeat" aria-hidden="true"><span>同一任务继续改进</span></div>
+          <div class="map-node result">
+            <span class="idx">6</span><b>选定交付结果</b
+            ><span>有多份结果时，选择器从中选出一份。净收款为 <strong>85.15 元</strong>。</span>
+          </div>
+          <div class="map-head share"><b>跨任务改进</b><span>将本次经验用于后续对账</span></div>
+          <div class="map-node share reflect">
+            <span class="idx">7</span>
+            <div>
+              <b>反思器总结经验</b><span>对照修改前后的记录，发现取消“只加正数”的限制后，漏掉的那笔退款已计入。</span>
+            </div>
+          </div>
+          <div class="map-node share save">
+            <span class="idx">8</span>
+            <div>
+              <b>经验库保存脚本和依据</b><span>保留采用的脚本，注明当退款记为负数时，应检查脚本是否过滤负数。</span>
+            </div>
+          </div>
+          <div class="map-node share reuse">
+            <span class="idx">9</span>
+            <div><b>下一次对账</b><span>新账本先用原脚本计算。编辑器参考上次经验，检查退款是否计入。</span></div>
+          </div>
+          <div class="up lower" aria-hidden="true"></div>
+          <div class="up upper" aria-hidden="true"></div>
+          <div class="back" aria-hidden="true"></div>
+        </div>
+        <figcaption id="flow-caption">
+          图 1　紫色箭头表示在同一任务中继续改进，绿色箭头表示把经验提供给新任务。以下用对账案例解释各个角色的判断。
+        </figcaption>
+      </figure>
+      <div class="content overview-end">
+        <dl class="cast">
+          <div>
+            <dt>任务内改进 <span>Task-level Recursion</span></dt>
+            <dd>
+              调整<strong>执行配置（Execution Harness）</strong
+              >，也就是这一次实际使用的说明和脚本。本例中，店长收到的净收款为 85.15 元。
+            </dd>
+          </div>
+          <div>
+            <dt>跨任务改进 <span>Harnessing-level Recursion</span></dt>
+            <dd>
+              把修改依据和适用条件存进<strong>改进配置（Improvement Harness）</strong
+              >，供以后参考。例如，退款记为负数时，先检查求和脚本有没有排除负数。
+            </dd>
+          </div>
+        </dl>
+        <p class="handoff">
+          <strong>第 5 步之后是否继续，由运行前的设置决定。</strong
+          >串行改进让后一轮接着前一轮修改，直到完成预设轮数。并行改进让各版本独立尝试，全部复算后进入选择。结果相同也不会提前结束。<a
+            href="#modes"
+            >查看两种模式的对比</a
+          >
+        </p>
+      </div>
+    </section>
+    <section id="model">
+      <h2>问题识别与试算</h2>
+      <div class="content">
+        <p>
+          第一天，店长只给了流水和计算要求。<strong>编辑器不知道正确总额，但知道每笔退款都要扣除。</strong>它可以对照这条规则检查脚本和执行记录。
+        </p>
+        <figure class="layers" aria-label="从执行记录到修改验证">
+          <div class="layer">
+            <b>执行器<br /><small>Agent Executor</small></b
+            ><span>记录原脚本的结果 105.25 元。它正好等于两笔收款之和，流水中还列着一笔 −20.10 元的退款。</span>
+          </div>
+          <div class="layer">
+            <b>编辑器<br /><small>Harness Editor</small></b
+            ><span>发现脚本排除了负数。据此推断，如果取消这项限制，总额应减少 20.10 元。</span>
+          </div>
+          <div class="layer">
+            <b>执行器试算</b><span>用相同流水运行修改后的脚本，得到 85.15 元。差额与退款金额一致。</span>
+          </div>
+        </figure>
+        <p class="handoff">
+          如果店长要的是退款前的收款总额，原脚本就符合要求。<strong
+            >没有标准答案时，判断依据来自明确的任务要求和可核对的记录。</strong
+          >
+        </p>
+        <h3>一轮改进中的两种尝试</h3>
+        <p>
+          除了让脚本计入负数，编辑器还可以增加一项笔数检查。它把两项改动分别写入不同的脚本副本，这些等待验证的版本称为<strong>候选方案</strong>。
+        </p>
+        <dl class="cast">
+          <div>
+            <dt>通用改进 <span>Invariant（INV）</span></dt>
+            <dd>
+              检查处理过程是否完整。流水有 3 笔，原脚本只计入 2 笔，核对笔数就能发现遗漏。这个方法也适用于库存清点。
+            </dd>
+          </div>
+          <div>
+            <dt>领域改进 <span>Domain（DOM）</span></dt>
+            <dd>
+              检查计算是否符合业务规则。即使 3 笔都计入，把退款当成收款相加仍会出错。对账时还要核对每一笔的收支方向。
+            </dd>
+          </div>
+        </dl>
+        <p>
+          编辑器<strong>提出方案（Propose）</strong>，执行器用相同流水<strong>分别试算（Probe）</strong>。合成器随后会同时查看每个脚本的处理过程和计算结果。
+        </p>
+      </div>
+    </section>
+    <section id="loop">
+      <h2>方案合成与结果选择</h2>
+      <div class="content">
+        <p>
+          <strong>合成器决定保留哪些改动，选择器决定交付哪份账单。</strong
+          >两步之间，执行器用整合后的脚本重新计算，生成供选择的账单。
+        </p>
+        <h3>合成器比较计算方法</h3>
+        <p>
+          合成器（Harness
+          Composer）对照任务要求、脚本和试算记录，决定如何<strong>整合改动（Compose）</strong>。以退款为例，假设有两种算法在第一天都算出了
+          85.15 元。
+        </p>
+        <figure id="case">
+          <div class="path">
+            <div class="full"><b>第一天的交易流水</b><small>收款 100.25 元和 5.00 元，退款 20.10 元</small></div>
+            <svg aria-hidden="true" class="fork full" viewBox="0 0 100 22" preserveAspectRatio="none">
+              <path d="M50 0 V11 M25 22 V16 Q25 11 30 11 H70 Q75 11 75 16 V22" />
+            </svg>
+            <div class="lane">
+              <b>只扣首笔退款</b><small>先汇总收款，扣除第一笔退款后停止查找。</small><b>105.25 − 20.10 = 85.15</b>
+            </div>
+            <div class="lane changed">
+              <b>逐笔按正负号求和</b><small>逐笔累加，收款记为正数，退款记为负数。</small
+              ><b>100.25 − 20.10 ＋ 5.00 = 85.15</b>
+            </div>
+            <svg aria-hidden="true" class="fork full" viewBox="0 0 100 22" preserveAspectRatio="none">
+              <path d="M25 0 V6 Q25 11 30 11 H70 Q75 11 75 6 V0 M50 11 V22" />
+            </svg>
+            <div class="full">
+              <b>两种方案的净收款均为 85.15 元</b><small>当天只有一笔退款，无法仅凭计算结果区分两种方案。</small>
+            </div>
+          </div>
+          <figcaption>只扣一笔退款是为了说明判断依据而设的反例。项目自带的演示采用逐笔求和。</figcaption>
+        </figure>
+        <p>
+          店长要求扣除<strong>每一笔</strong>退款。只扣首笔的算法在有多笔退款时必然漏算。合成器可以保留逐笔求和的算法，再加入笔数检查。这份整合后的脚本称为<strong>合成版本</strong>。证据不足时，合成器也可以保留原做法。
+        </p>
+        <h3 id="modes">并行与串行的执行顺序</h3>
+        <p>
+          提出方案、分别试算、整合改动并复算，构成一轮改进。如果希望比较两个合成版本，可以让它们<strong>从同一个起点独立尝试</strong>，也可以让第二版<strong>接着第一版修改</strong>。
+        </p>
+        <figure class="modes" aria-labelledby="modes-caption">
+          <div class="mode-grid">
+            <div class="mode-path">
+              <h4>并行改进 <span>Parallel</span></h4>
+              <p>从同一个原脚本出发</p>
+              <div class="mode-trials" role="group" aria-label="四个候选方案示例">
+                <b>通用改进</b><span>核对笔数</span><span>列出漏项</span><b>领域改进</b><span>扣除每笔退款</span
+                ><span>复核净收款</span>
+              </div>
+              <div class="mode-link">共同参考四份试算记录</div>
+              <div class="mode-pair">
+                <div>合成版本 1<strong>85.15 元</strong></div>
+                <div>合成版本 2<strong>85.15 元</strong></div>
+              </div>
+              <p>两次合成都参考四份试算记录，各自决定保留哪些改动。</p>
+            </div>
+            <div class="mode-path serial">
+              <h4>串行改进 <span>Sequential</span></h4>
+              <p>从上一轮的脚本继续修改</p>
+              <div class="mode-round">
+                <span>第 1 轮</span><span>核对笔数 ＋ 扣除每笔退款</span><strong>85.15 元</strong>
+              </div>
+              <div class="mode-link">沿用第 1 轮脚本和执行记录</div>
+              <div class="mode-round">
+                <span>第 2 轮</span><span>列出漏项 ＋ 复核净收款</span><strong>85.15 元</strong>
+              </div>
+              <p>第二轮继承第一轮的脚本和记录，仍用第一天的流水。每轮各试算两个方案。</p>
+            </div>
+          </div>
+          <figcaption id="modes-caption">
+            图 2　并行一次试算四个方案，串行分两轮、每轮试算两个方案。两种模式都留下两份账单，串行的第一轮也能入选。
+          </figcaption>
+        </figure>
+        <h3>选择器核对交付要求</h3>
+        <p>
+          假设店长还要求列出每笔明细。程序先隐去账单分别来自哪个版本，再把账单、任务要求和原始流水交给选择器（Selector）。选择器只能从现有账单中选一份。
+        </p>
+        <figure id="delivery" aria-labelledby="delivery-caption">
+          <div class="path">
+            <div class="lane"><b>汇总账单</b><small>仅列总额</small><strong>85.15 元</strong></div>
+            <div class="lane changed"><b>明细账单</b><small>附三笔交易明细</small><strong>85.15 元</strong></div>
+            <svg aria-hidden="true" class="fork full" viewBox="0 0 100 22" preserveAspectRatio="none">
+              <path d="M25 0 V6 Q25 11 30 11 H70 Q75 11 75 6 V0 M50 11 V22" />
+            </svg>
+            <div class="full decision">
+              <b>选择器选中附有明细的账单</b><small>两份账单总额相同，只有一份满足列出每笔交易的要求。</small>
+            </div>
+          </div>
+          <figcaption id="delivery-caption">
+            图 3　总额相同时，交付要求仍能区分两份账单。这里增加了明细要求，项目演示只要求总额。
+          </figcaption>
+        </figure>
+        <p class="handoff">
+          只有一个合成版本且结果可交付时，程序直接采用。正式评测还有独立的<strong>评分器（Judge）</strong>，在交付结果选定后才打分，分数不参与本轮修改或选择。
+        </p>
+      </div>
+    </section>
+    <section id="library">
+      <h2>经验积累与复用</h2>
+      <div class="content">
+        <p>
+          第一天的账单选定后，程序找到生成这份账单的脚本。反思器（Experience
+          Reflector）对比修改前后的脚本和执行记录，提炼出一条经验。
+        </p>
+        <figure class="layers" aria-label="从第一天的记录提炼出的经验">
+          <div class="layer"><b>适用条件</b><span>收款和退款记在同一列，收款为正数，退款为负数。</span></div>
+          <div class="layer">
+            <b>检查方法</b><span>核对脚本是否排除了负数，并确认每笔交易都按原有正负号计入。</span>
+          </div>
+          <div class="layer">
+            <b>验证依据</b><span>取消“只加正数”的限制后，金额减少 20.10 元，正好等于漏掉的退款。</span>
+          </div>
+        </figure>
+        <p>
+          这三项信息齐全时，系统才会把经验连同采用的脚本存入<strong>经验库（Library）</strong>。依据不足时，可以不新增经验。
+        </p>
+        <h3>第二天对账的起点</h3>
+        <p>
+          如果第一天再改一轮，系统可以接着刚改好的脚本继续试算。<strong>第二天换了账本，属于新任务。</strong>系统先运行初始配置（Base
+          Harness）作为对照，再由编辑器参考上次经验，判断能否沿用同一种方法。
+        </p>
+        <figure aria-labelledby="reuse-caption">
+          <div class="path">
+            <div class="lane">
+              <b>原脚本提供对照</b><small>第二天收款 35.50 元，另有两笔退款。原脚本只加正数，得出 35.50 元。</small>
+            </div>
+            <div class="lane changed">
+              <b>经验库提供检查方法</b><small>上次的经验提示编辑器先核对退款的记账方式，再检查脚本是否漏算。</small>
+            </div>
+            <svg aria-hidden="true" class="fork full" viewBox="0 0 100 22" preserveAspectRatio="none">
+              <path d="M25 0 V6 Q25 11 30 11 H70 Q75 11 75 6 V0 M50 11 V22" />
+            </svg>
+            <div class="full">
+              <b>编辑器核对第二天的流水</b
+              ><small>两笔退款分别记为 −10.25 元和 −5.00 元。原脚本排除了它们，可以沿用昨天的改法。</small>
+            </div>
+            <div class="full">
+              <span aria-hidden="true">↓</span><b>执行器用修改后的脚本复算</b
+              ><span>35.50 − 10.25 − 5.00 = <strong>20.25 元</strong></span>
+            </div>
+          </div>
+          <figcaption id="reuse-caption">
+            图 4　第二天的差额为 15.25 元，等于两笔退款之和。若只扣第一笔，结果会是 25.25 元，比实际净收款多 5.00 元。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="production">
+      <h2>经验的适用范围</h2>
+      <div class="content">
+        <p>
+          前两天的账本都把退款记为负数。现在用同样的金额模拟两家门店的日报，只改变西店的记账方式。东店仍用负数表示退款，西店把金额都写成正数，另用“交易类型”区分收款和退款。
+        </p>
+        <figure id="report-example" aria-labelledby="report-caption">
+          <div class="path">
+            <div class="lane">
+              <b>东店 · 看正负号</b><small>收款 +100.25、+5.00<br />退款 −20.10</small>
+            </div>
+            <div class="lane changed">
+              <b>西店 · 看交易类型</b><small>收款 35.50<br />退款 10.25、5.00</small>
+            </div>
+            <svg aria-hidden="true" class="fork full" viewBox="0 0 100 22" preserveAspectRatio="none">
+              <path d="M25 0 V6 Q25 11 30 11 H70 Q75 11 75 6 V0 M50 11 V22" />
+            </svg>
+            <div class="switch full" role="group" aria-label="对比同一任务的两份日报">
+              <button type="button" aria-pressed="true" data-report="draft">初稿</button
+              ><button type="button" aria-pressed="false" data-report="final">核对后的日报</button>
+            </div>
+            <div class="report-output full" aria-live="polite" aria-atomic="true">
+              <table aria-label="两家门店的净收款，单位为元">
+                <thead>
+                  <tr>
+                    <th scope="col">东店净收款</th>
+                    <th scope="col">西店净收款</th>
+                    <th scope="col">两店合计</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>85.15 元</td>
+                    <td id="west-net">50.75 元</td>
+                    <td id="both-net">135.90 元</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="report-note">初稿直接加总金额。西店两笔退款都被当作收款，净收款甚至超过了当天的收款总额。</p>
+            </div>
+          </div>
+          <figcaption id="report-caption">
+            图 5　按交易类型扣除退款后，西店净收款为 20.25 元，两店合计 105.40 元。
+          </figcaption>
+        </figure>
+        <p>
+          原先的“保留负数”只适用于东店。对两家店都适用的经验是<strong>汇总前先确认每张表如何标记退款</strong>。若材料中缺少这项信息，重复试算也无法判断哪些钱应该扣除，需要向门店确认。
+        </p>
+        <p>
+          以最简单的一轮改进为例，原脚本运行一次，两个候选方案各试算一次，合成版本再运行一次，共四次。对于允许重复执行、能够核对结果的任务，这种额外投入才有意义。
+        </p>
+      </div>
+    </section>
+    <section id="implementation">
+      <h2>架构实现与角色分工</h2>
+      <div class="content">
+        <p>
+          <strong>程序安排执行顺序，模型根据材料作出判断。</strong
+          >例如，调度程序按预设次数安排试算，模型担任编辑器时判断哪里漏算，担任合成器时决定保留哪些改动。
+        </p>
+        <figure class="architecture" aria-label="调度程序连接任务材料、执行环境和经验库">
+          <div><b>任务接入</b><span>提供任务要求和原始材料，约定如何收集结果。</span></div>
+          <i aria-hidden="true">↔</i>
+          <div class="control"><b>流程调度</b><span>准备各版本的配置，安排执行，汇集结果并组织选择。</span></div>
+          <i aria-hidden="true">↔</i>
+          <div><b>执行环境</b><span>让智能体读取材料、使用工具，返回账单和执行记录。</span></div>
+          <div class="archive"><b>经验库</b>向编辑器提供以往的检查方法，保存新经验和采用的配置。</div>
+        </figure>
+        <h3 id="cli-session">同一模型承担不同角色</h3>
+        <p>
+          编辑器、合成器、选择器和反思器可以使用同一个模型。程序把每项工作安排在独立的对话中，称为<strong>会话</strong>。不同会话收到的指令和材料各不相同。
+        </p>
+        <figure class="session-pair" aria-labelledby="cli-caption">
+          <div class="path">
+            <div class="lane">
+              <h4>试算前的编辑器</h4>
+              <p><b>指令</b>找出原脚本漏算退款的原因，修改副本。</p>
+              <p><b>材料</b>原始流水、脚本、初稿、执行记录和已有经验。</p>
+              <p><b>返回</b>修改后的脚本和理由，供程序校验与试算。</p>
+            </div>
+            <div class="lane changed">
+              <h4>复算后的选择器</h4>
+              <p><b>指令</b>核对两份账单，选出一份交付。</p>
+              <p><b>材料</b>任务要求、原始流水和两份隐去版本信息的账单。</p>
+              <p><b>返回</b>账单编号和理由，供程序找到对应的脚本。</p>
+            </div>
+          </div>
+          <figcaption id="cli-caption">
+            程序把上一步的结果整理成下一步所需的材料。选择器可以独立核对账单，无需读取编辑器的对话。
+          </figcaption>
+        </figure>
+        <h3 id="roles">一次任务的调用时序</h3>
+        <p>
+          下图以第二天的并行对账为例。调度程序先运行原脚本两次，得到对照记录，再试算四个候选方案，最后复算两个合成版本。图中金额取自<a
+            href="#workflow"
+            >项目演示</a
+          >，模型会话是根据系统设计绘制的示意。
+        </p>
+        <figure class="sequence" aria-labelledby="sequence-caption">
+          <div class="timeline">
+            <div class="legend"><b>→ 实线为发出任务或写入</b><b>⇠ 虚线为返回结果</b></div>
+            <div class="tracks">
+              <div class="actor" style="--x: 0%" aria-hidden="true"><b>调度程序</b></div>
+              <div class="actor" style="--x: var(--rail)" aria-hidden="true"><b>执行器</b></div>
+              <div class="actor" style="--x: var(--edit)" aria-hidden="true"><b>编辑器</b></div>
+              <div class="actor" style="--x: var(--compose)" aria-hidden="true"><b>合成器</b></div>
+              <div class="actor" style="--x: var(--pick)" aria-hidden="true"><b>选择器</b></div>
+              <div class="actor" style="--x: var(--reflect)" aria-hidden="true"><b>反思器</b></div>
+              <div class="actor" style="--x: 100%" aria-hidden="true"><b>经验库</b></div>
+              <ol class="messages" aria-label="从上到下按时间排列，同一阶段的并行调用合并显示">
+                <li class="exec">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给执行器的内容为</span>原脚本 × 2</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">执行器返回给调度程序的内容为</span>初稿及记录</span>
+                  </div>
+                  <div class="aside"><span>同一份流水执行两次，原脚本都算出 35.50 元。</span></div>
+                </li>
+                <li class="edit">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给编辑器的内容为</span>脚本副本、初稿、记录和经验</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">编辑器返回给调度程序的内容为</span>4 份脚本及修改理由</span>
+                  </div>
+                  <div class="aside"><span>通用改进和领域改进各两份。</span></div>
+                </li>
+                <li class="exec">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给执行器的内容为</span>试算 × 4</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">执行器返回给调度程序的内容为</span>试算记录</span>
+                  </div>
+                  <div class="aside"><span>分别运行，记录每个版本如何处理两笔退款。</span></div>
+                </li>
+                <li class="compose">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给合成器的内容为</span>原脚本、候选改动、理由和试算记录</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">合成器返回给调度程序的内容为</span>2 份合成脚本及整合理由</span>
+                  </div>
+                  <div class="aside"><span>两次合成都可参考全部 4 份试算记录。</span></div>
+                </li>
+                <li class="exec">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给执行器的内容为</span>复算 × 2</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">执行器返回给调度程序的内容为</span>账单和记录</span>
+                  </div>
+                  <div class="aside"><span>两个版本都算出 20.25 元。程序将账单编号为 A、B。</span></div>
+                </li>
+                <li class="pick">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给选择器的内容为</span>任务要求、原始流水、匿名账单 A 和 B</span>
+                  </div>
+                  <div class="return">
+                    <span><span class="sr">选择器返回给调度程序的内容为</span>选中 A，并说明理由</span>
+                  </div>
+                  <div class="aside"><span>账单 A 来自第二个合成版本。</span></div>
+                </li>
+                <li class="reflect">
+                  <div class="send">
+                    <span><span class="sr">调度程序发给反思器的内容为</span>原配置、选中版本、执行记录和选择理由</span>
+                  </div>
+                  <div class="return">
+                    <span
+                      ><span class="sr">反思器返回给调度程序的内容为</span>适用条件、检查方法及证据，或不新增经验</span
+                    >
+                  </div>
+                </li>
+                <li class="store">
+                  <div class="send">
+                    <span
+                      ><span class="sr">调度程序发给经验库的内容为</span>保存有依据的经验和采用的配置，更新索引</span
+                    >
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <figcaption id="sequence-caption">
+            从上往下读，每组箭头代表同一阶段的工作。执行器共运行八次。模型在一次会话中可能多次调用工具，八次执行并不等于八次模型请求。
+          </figcaption>
+        </figure>
+        <h3>核心文件的职责</h3>
+        <p class="quiet">下表将<a href="#overview">图 1 的九个步骤</a>对应到四个核心文件。</p>
+        <dl class="cast route">
+          <div>
+            <dt>任务调度<span>schedule.py</span></dt>
+            <dd><b>第 1、9 步</b>　依次安排同类任务。每项任务开始时，运行初始配置并保留结果作为对照。</dd>
+          </div>
+          <div>
+            <dt>组织改进<span>recursion.py</span></dt>
+            <dd><b>第 2 至 5 步</b>　安排各个方案的试算、合成与复算。根据预设模式和轮数，决定继续修改还是进入选择。</dd>
+          </div>
+          <div>
+            <dt>选择与反思<span>selection.py</span></dt>
+            <dd><b>第 6、7 步</b>　组织账单比较，将选中的账单对应到生成它的脚本，再交给反思器总结修改依据。</dd>
+          </div>
+          <div>
+            <dt>经验保存<span>library.py</span></dt>
+            <dd><b>第 8 步</b>　把采用的配置、适用条件和证据存入经验库，更新索引，供同类任务查阅。</dd>
+          </div>
+        </dl>
+        <details>
+          <summary>负责准备材料、分配指令和发起会话的文件</summary>
+          <dl class="cast route">
+            <div>
+              <dt>准备材料<span>context.py</span></dt>
+              <dd>为各角色整理任务材料。编辑器能查看脚本副本和执行记录，合成器还能比较不同版本的改动。</dd>
+            </div>
+            <div>
+              <dt>编写指令<span>prompts.py</span></dt>
+              <dd>定义各角色要完成的任务、允许修改的内容和需要返回的结果。</dd>
+            </div>
+            <div>
+              <dt>组织会话<span>proposer.py</span></dt>
+              <dd>先检查是否有可复用的结果。需要新会话时，准备独立的工作空间，启动客户端，收集答复和指定文件。</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </section>
+    <section id="workflow">
+      <h2>对账演示与结果核对</h2>
+      <div class="content">
+        <p>
+          前一章展示了模型如何参与改进。为方便核对运行结果，项目还提供了一套<strong>不调用大模型的演示</strong>。其中，<b
+            >demo.py</b
+          >
+          提供两天的账本和预设规则，程序按规则修改脚本并实际运行。
+        </p>
+        <figure class="audit" aria-labelledby="audit-caption">
+          <table aria-label="两天的净收款对比，金额单位为元">
+            <thead>
+              <tr>
+                <th scope="col">账本</th>
+                <th scope="col">原脚本</th>
+                <th scope="col">补计退款</th>
+                <th scope="col">净收款</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">第一天</th>
+                <td>105.25</td>
+                <td>−20.10</td>
+                <td>85.15</td>
+              </tr>
+              <tr>
+                <th scope="row">第二天</th>
+                <td>35.50</td>
+                <td>−15.25</td>
+                <td>20.25</td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption id="audit-caption">
+            单位为元。第二天的差额 15.25 元正好对应 10.25 元和 5.00 元两笔退款。
+          </figcaption>
+        </figure>
+        <h3>三类运行记录的用途</h3>
+        <dl class="cast route">
+          <div>
+            <dt>执行记录<span>执行过程与账单</span></dt>
+            <dd>第二天采用并行模式，原脚本运行两次，四个候选版本各试算一次，两个合成版本各复算一次，共八次。</dd>
+          </div>
+          <div>
+            <dt>选择记录<span>采用的版本和理由</span></dt>
+            <dd>两份账单的总额都是 20.25 元。本次选中第二份，只能说明它符合交付要求，无法据此判断它更好。</dd>
+          </div>
+          <div>
+            <dt>经验记录<span>检查方法和适用条件</span></dt>
+            <dd>第二天开始时，编辑器能查到第一天的经验。第二天结束后，经验库新增一条记录，供后续任务查阅。</dd>
+          </div>
+        </dl>
+        <p class="handoff">
+          这次演示验证了<strong>脚本修改后确实补计了退款，经验也传到了下一项任务</strong>。由于修改规则已预先设定，判断模型能否自己找到问题并有效复用经验，还需要独立评测。
+        </p>
+        <h3>自我改进的验证方法</h3>
+        <p>
+          <strong>递归自我改进（Recursive Self-Improvement，RSI）</strong
+          >的目标是让每次积累的经验改善后续任务。验证时，可用一批新账本做两组对照，保持模型和试算次数一致，只给其中一组提供历史经验，再比较两组漏算或重复扣款的次数。
+        </p>
+      </div>
+    </section>
+  </div>
+  <footer class="wrap">
+    <a href="#overview">返回整体流程</a><span>Harness² 项目导读　·　设计原理与运行机制</span>
+  </footer>
+  <script type="module">
+    const demo = document.getElementById("demo");
+    for (const button of demo.querySelectorAll("button")) {
+      button.addEventListener("click", () => {
+        const signed = button.dataset.signed === "yes";
+        const total = signed ? "85.15" : "105.25";
+        const reason = signed ? "已扣除退款" : "未扣除退款";
+        demo.classList.toggle("included", signed);
+        for (const option of demo.querySelectorAll("button")) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+        document.getElementById("sum").textContent = total;
+        document.getElementById("change-label").textContent = reason;
+        document.getElementById("sum-desc").textContent = reason + "，总额 " + total;
+        document.getElementById("sum-live").textContent = reason + "，总额 " + total;
+      });
+    }
+    const report = document.getElementById("report-example");
+    for (const option of report.querySelectorAll("button")) {
+      option.addEventListener("click", () => {
+        const checked = option.dataset.report === "final";
+        for (const item of report.querySelectorAll("button")) {
+          item.setAttribute("aria-pressed", String(item === option));
+        }
+        document.getElementById("west-net").textContent = checked ? "20.25 元" : "50.75 元";
+        document.getElementById("both-net").textContent = checked ? "105.40 元" : "135.90 元";
+        document.getElementById("report-note").textContent = checked
+          ? "东店按正负号求和。西店按交易类型扣除 10.25 元和 5.00 元两笔退款，净收款为 20.25 元。"
+          : "初稿直接加总金额。西店两笔退款都被当作收款，净收款甚至超过了当天的收款总额。";
+      });
+    }
+    const chapters = Array.from(document.querySelectorAll("#harness2 .chapters > section"));
+    const links = document.querySelectorAll("#harness2 nav a");
+    function markChapter() {
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? chapters.at(-1)
+        : chapters.filter((chapter) => chapter.getBoundingClientRect().top < innerHeight * 0.32).pop() || chapters[0];
+      for (const link of links) {
+        if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    addEventListener("scroll", markChapter, { passive: true });
+    addEventListener("resize", markChapter);
+    markChapter();
+  </script>
+</div>

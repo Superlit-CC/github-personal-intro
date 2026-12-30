@@ -1,8 +1,8 @@
 ---
 import { withBasePath } from "../lib/site-paths";
 import { profile } from "../data/profile";
-interface Props { title?: string; description?: string; active?: "notes" | "projects" | "about"; }
-const { title = `${profile.name} · 技术与日常`, description = profile.summary, active } = Astro.props;
+interface Props { title?: string; description?: string; active?: "notes" | "projects" | "about"; wide?: boolean; }
+const { title = `${profile.name} · 技术与日常`, description = profile.summary, active, wide } = Astro.props;
 const navigation = [{ id: "notes", label: "文章" }, { id: "projects", label: "项目" }, { id: "about", label: "关于" }];
 ---
 <!doctype html>
@@ -14,7 +14,7 @@ const navigation = [{ id: "notes", label: "文章" }, { id: "projects", label: "
     <link rel="icon" type="image/svg+xml" href={withBasePath("/favicon.svg")} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ wide }}>
     <a class="skip-link" href="#main">跳至正文</a>
     <header class="site-header container">
       <a class="brand" href={withBasePath("/")}>{profile.name}<span class="accent">.</span></a>
@@ -76,6 +76,9 @@ const navigation = [{ id: "notes", label: "文章" }, { id: "projects", label: "
   .container {
     width: min(800px, calc(100% - 48px));
     margin-inline: auto;
+  }
+  .wide .container {
+    width: min(1160px, calc(100% - 40px));
   }
   .site-header {
     min-height: 88px;

@@ -1,19 +1,16 @@
 export const profile = {
   name: "Superlit",
   role: "Agent 开发工程师",
-  tagline:
-    "一名技术开发人员，从事 Agent 开发，关注 Agent 与 AI。",
   summary:
-    "Superlit 的个人博客，记录 Agent 开发与 AI 探索，分享技术实践、项目复盘和学习笔记。",
-  about: [
-    "我是 Superlit，目前在国内某大厂从事技术开发，主要负责 Agent 开发相关工作。此前曾在百度工作，也曾在华为实习。",
-    "这个博客用来记录我在 Agent 与 AI 方向的学习、思考和技术实践，也分享项目中的经验与复盘。希望这些记录能帮助自己整理思路，也为遇到相似问题的人提供参考。"
-  ],
-  focus: "目前主要关注 Agent 与 AI，围绕 Agent 的设计、开发与实际应用持续学习和探索。",
+    "Superlit 的个人博客，分享 Agent 开发笔记、技术实践和项目复盘。",
+  about:
+    "我把这个博客当作一本公开的开发笔记，记下做项目时遇到的问题、试过的办法，以及最后为什么这么选。写下来方便自己回顾，也希望能帮你少走些弯路。",
+  focus:
+    "平时我会关注 AI 技术的新进展，尤其是 Agent 的开发和应用。随着 AI 逐渐融入日常生活，我也越来越关心它对我们学习、工作和独立思考的影响，以及它给社会分工和个人发展机会带来的变化。",
   experiences: [
-    { company: "国内某大厂", description: "目前 · 技术开发，从事 Agent 开发相关工作" },
-    { company: "百度", description: "曾任职" },
-    { company: "华为", description: "实习经历" }
+    { company: "国内某大厂", description: "在职 · Agent 开发工程师" },
+    { company: "百度", description: "效能研发工程师" },
+    { company: "华为", description: "实习 · 软件开发" }
   ],
   links: [
     { label: "GitHub", href: "https://github.com/Superlit-CC" },

@@ -6,6 +6,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     excerpt: z.string(),
+    html: z.string().endsWith(".html").optional(),
     tags: z.array(z.string()).default([]),
     series: z.object({
       name: z.string(),

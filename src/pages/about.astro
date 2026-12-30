@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+import { withBasePath } from "../lib/site-paths";
 ---
 <BaseLayout title={`关于 · ${profile.name}`} active="about">
-  <header class="page-heading"><p class="eyebrow">ABOUT</p><h1>关于我</h1><p>{profile.tagline}</p></header>
+  <header class="page-heading"><p class="eyebrow">ABOUT</p><h1>关于我</h1><p>我是 {profile.name}，目前在国内一家大厂做 Agent 开发。</p></header>
   <div class="about page-content">
-    {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+    <p>{profile.about}</p>
+    <p>
+      在<a href={withBasePath("/notes/pi-agent-kernel-guide/00-overview/")}>「从零构建 Agent」</a>系列里，我从一次模型调用写起，每章只加一个功能。你可以跟着示例，一步步做出一个能多轮对话、调用工具、恢复会话的 Agent。
+    </p>
     <section><h2>当前关注</h2><p>{profile.focus}</p></section>
     <section aria-labelledby="experience-heading">
       <h2 id="experience-heading">工作与实习经历</h2>
@@ -13,7 +17,7 @@ import { profile } from "../data/profile";
         {profile.experiences.map((experience) => <li><h3>{experience.company}</h3><p>{experience.description}</p></li>)}
       </ul>
     </section>
-    <section><h2>保持联系</h2><p>欢迎交流项目、技术，或者一个尚未成形的想法。</p><div class="contact">{profile.links.map((link) => <a href={link.href}>{link.label} ↗</a>)}</div></section>
+    <section><h2>保持联系</h2><p>如果你对文章有疑问，发现了疏漏，或是想聊聊自己的项目，欢迎给我写邮件。</p><div class="contact">{profile.links.map((link) => <a href={link.href}>{link.label} ↗</a>)}</div></section>
   </div>
 </BaseLayout>
 <style>

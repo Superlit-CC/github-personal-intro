@@ -7,8 +7,20 @@ export async function getStaticPaths() {
   return (await getCollection("notes")).map((note) => ({ params: { slug: note.slug }, props: { note } }));
 }
 const { note } = Astro.props;
-const { Content, headings } = await render(note);
-const contents = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const htmlFiles = import.meta.glob<string>("../../content/notes/**/*.html", {
+  query: "?raw",
+  import: "default",
+});
+const htmlFile = note.data.html;
+let html: string | undefined;
+if (htmlFile) {
+  const loadHtml = htmlFiles[`../../content/notes/${htmlFile}`];
+  if (!loadHtml) throw new Error(`Missing HTML article: ${htmlFile}`);
+  html = await loadHtml();
+  if (!html.trim()) throw new Error(`Empty HTML article: ${htmlFile}`);
+}
+const markdown = html ? undefined : await render(note);
+const contents = markdown?.headings.filter((heading) => heading.depth === 2 || heading.depth === 3) ?? [];
 const series = note.data.series;
 const chapters = series
   ? (await getCollection("notes"))
@@ -19,19 +31,20 @@ const chapterIndex = chapters.findIndex((entry) => entry.slug === note.slug);
 const previous = chapters[chapterIndex - 1];
 const next = chapters[chapterIndex + 1];
 ---
-<BaseLayout title={`${note.data.title} · ${profile.name}`} description={note.data.excerpt} active="notes">
-  <article class="note-page">
+<BaseLayout title={`${note.data.title} · ${profile.name}`} description={note.data.excerpt} active="notes" wide={!!html}>
+  <article class:list={["note-page", { "html-note": html }]}>
     <a class="back-link" href={withBasePath("/notes/")}>← 全部文章</a>
     <header class="article-heading">
       <time datetime={note.data.date.toISOString()}>{note.data.date.toISOString().slice(0,10).replaceAll("-", ".")}</time>
-      <h1>{note.data.title}</h1><p>{note.data.excerpt}</p><div class="tags">{note.data.tags.map((tag) => <span>{tag}</span>)}</div>
+      {!html && <><h1>{note.data.title}</h1><p>{note.data.excerpt}</p></>}
+      <div class="tags">{note.data.tags.map((tag) => <span>{tag}</span>)}</div>
     </header>
     {series && <aside class="series" aria-label="系列目录">
       <p>{series.name} <span>· 系列文章</span></p>
       <ol>{chapters.map((entry) => <li><a href={withBasePath(`/notes/${entry.slug}/`)} aria-current={entry.slug === note.slug ? "page" : undefined}>{entry.data.series!.order === 0 ? "总览" : `第 ${entry.data.series!.order} 章`} · {entry.data.title}</a></li>)}</ol>
     </aside>}
     {contents.length > 0 && <details class="toc"><summary>文章目录</summary><ul>{contents.map((heading) => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></details>}
-    <div class="prose"><Content /></div>
+    {markdown ? <div class="prose"><markdown.Content /></div> : <Fragment set:html={html} />}
     <div class="article-footer">
       {(previous || next) && <div class="chapter-links">
         {previous && <a href={withBasePath(`/notes/${previous.slug}/`)}>← 上一篇：{previous.data.title}</a>}
@@ -85,6 +98,22 @@ const next = chapters[chapterIndex + 1];
   }
   .article-heading p {
     color: var(--muted);
+  }
+  .html-note {
+    max-width: none;
+    padding-top: 24px;
+  }
+  .html-note .article-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: none;
+  }
+  .html-note .article-footer {
+    margin-top: 0;
   }
   .toc {
     margin-bottom: 28px;
